@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Para ti, Yami 🌷</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --rosa:#e8a0bf; --rosa-deep:#c2185b; --rosa-pale:#fce4ec;
+    --negro:#1a0a0f; --negro-soft:#2d1a22; --blanco:#fff8fb; --gold:#f8c8d4;
+  }
+  html, body { height:100%; font-family:'Lato',sans-serif; background:var(--negro); color:var(--blanco); overflow:hidden; }
+ 
+  /* PÉTALOS */
+  .petals-bg { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .petal { position:absolute; top:-60px; width:18px; height:28px; background:radial-gradient(ellipse at 40% 30%,#f48fb1,#c2185b88); border-radius:50% 0 50% 0; opacity:.7; animation:fall linear infinite; }
+  @keyframes fall { 0%{transform:translateY(0) rotate(0deg) translateX(0);opacity:.8} 50%{transform:translateY(50vh) rotate(180deg) translateX(30px)} 100%{transform:translateY(110vh) rotate(360deg) translateX(-20px);opacity:0} }
+ 
+  /* PANTALLAS */
+  .screen { position:fixed; inset:0; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:30px 20px; opacity:0; pointer-events:none; transition:opacity .8s ease; }
+  .screen.active { opacity:1; pointer-events:all; }
+ 
+  /* S1 */
+  #s1 { background:linear-gradient(160deg,#1a0a0f 0%,#2d1a22 60%,#1a0a0f 100%); }
+  .tulip-row { display:flex; gap:18px; margin-bottom:32px; animation:sway 3s ease-in-out infinite alternate; }
+  @keyframes sway { from{transform:rotate(-4deg)} to{transform:rotate(4deg)} }
+  .tulip svg { width:60px; height:100px; filter:drop-shadow(0 0 8px #e8a0bf88); }
+  .s1-msg { font-family:'Playfair Display',serif; font-size:clamp(1.05rem,3.2vw,1.45rem); font-style:italic; text-align:center; max-width:640px; line-height:1.9; color:var(--gold); margin-bottom:36px; text-shadow:0 0 20px #c2185b55; }
+  .s1-name { font-family:'Playfair Display',serif; font-size:clamp(2rem,7vw,3.5rem); font-weight:700; color:var(--rosa); letter-spacing:6px; text-transform:uppercase; margin-bottom:10px; text-shadow:0 0 30px #e8a0bf99; }
+  .s1-sub { font-size:.9rem; color:#c2185b; letter-spacing:3px; text-transform:uppercase; margin-bottom:44px; }
+ 
+  /* BOTÓN SÍ */
+  .btn-yes { background:linear-gradient(135deg,#c2185b,#e91e63); color:#fff; border:none; padding:16px 60px; font-size:1.15rem; font-family:'Playfair Display',serif; letter-spacing:3px; border-radius:50px; cursor:pointer; box-shadow:0 4px 30px #c2185b66; transition:transform .2s,box-shadow .2s; margin-bottom:22px; }
+  .btn-yes:hover { transform:scale(1.08); box-shadow:0 6px 40px #e91e6399; }
+ 
+  /* BOTÓN NO FLOTANTE */
+  .btn-no { position:fixed; background:transparent; color:#c2185b88; border:1px solid #c2185b44; padding:12px 38px; font-size:.92rem; border-radius:50px; cursor:pointer; letter-spacing:2px; z-index:100; transition:color .2s; }
+ 
+  /* S2 */
+  #s2 { background:linear-gradient(160deg,#1a0a0f 0%,#3d0c1f 50%,#1a0a0f 100%); }
+  .s2-title { font-family:'Playfair Display',serif; font-size:clamp(2rem,7vw,4rem); font-style:italic; color:var(--rosa); text-shadow:0 0 30px #e8a0bf99; margin-bottom:18px; text-align:center; }
+  .s2-sub { font-size:1rem; color:var(--gold); margin-bottom:50px; text-align:center; max-width:420px; line-height:1.75; }
+ 
+  /* S3 */
+  #s3 { background:linear-gradient(160deg,#0d0007 0%,#1a0a0f 50%,#0d0007 100%); overflow-y:auto; padding:60px 20px 80px; align-items:center; justify-content:flex-start; }
+  .s3-inner { max-width:720px; width:100%; display:flex; flex-direction:column; align-items:center; gap:40px; }
+  .tulip-frame { display:flex; gap:12px; animation:sway 4s ease-in-out infinite alternate; }
+  .tulip-frame svg { width:45px; height:75px; filter:drop-shadow(0 0 10px #e8a0bf); }
+  .s3-headline { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,5vw,3rem); color:var(--rosa); text-align:center; text-shadow:0 0 20px #e8a0bf88; }
+  .s3-poem { font-family:'Playfair Display',serif; font-size:clamp(1rem,2.5vw,1.2rem); font-style:italic; color:var(--gold); text-align:center; line-height:2.1; max-width:580px; text-shadow:0 0 10px #c2185b44; }
+  .s3-divider { width:80px; height:2px; background:linear-gradient(90deg,transparent,#e8a0bf,transparent); }
+  .photo-frame { width:min(300px,90vw); height:min(380px,110vw); border:3px solid #e8a0bf55; border-radius:20px; overflow:hidden; box-shadow:0 0 40px #c2185b44,0 0 80px #c2185b22; }
+  .photo-frame img { width:100%; height:100%; object-fit:cover; display:block; }
+  .photo-placeholder { width:100%; height:100%; background:linear-gradient(135deg,#2d1a22,#1a0a0f); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#e8a0bf88; font-size:.9rem; gap:12px; text-align:center; padding:20px; }
+  .video-frame { width:min(540px,95vw); border:3px solid #e8a0bf44; border-radius:16px; overflow:hidden; box-shadow:0 0 30px #c2185b33; }
+  .video-frame video { width:100%; display:block; }
+  .video-placeholder { width:100%; aspect-ratio:16/9; background:linear-gradient(135deg,#2d1a22,#1a0a0f); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#e8a0bf88; gap:12px; text-align:center; padding:20px; }
+  .s3-letter { background:#1a0a0f88; border:1px solid #e8a0bf22; border-radius:20px; padding:36px 30px; font-family:'Playfair Display',serif; font-size:clamp(.95rem,2vw,1.1rem); color:var(--gold); line-height:2.1; text-align:center; max-width:640px; box-shadow:inset 0 0 30px #c2185b11; }
+  .s3-letter p { margin-bottom:1em; }
+  .s3-letter .firma { font-style:italic; color:var(--rosa); font-size:1.1rem; margin-top:1.5em; }
+  .hearts-float { position:fixed; inset:0; pointer-events:none; z-index:0; }
+  .heart-p { position:absolute; animation:heartRise linear forwards; opacity:0; }
+  @keyframes heartRise { 0%{transform:translateY(0) scale(.5);opacity:.9} 100%{transform:translateY(-100vh) scale(1.2);opacity:0} }
+  #s3::-webkit-scrollbar{width:4px} #s3::-webkit-scrollbar-thumb{background:#c2185b55;border-radius:4px}
+  #music{display:none}
+</style>
+</head>
+<body>
+ 
+<audio id="music" loop>
+  <!-- Pon aquí el nombre de tu archivo MP3. Ej: reina_pepiada.mp3 en la misma carpeta -->
+  <source src="reina_pepiada.mp3" type="audio/mpeg">
+</audio>
+ 
+<div class="petals-bg" id="petals"></div>
+ 
+<!-- ══ PANTALLA 1 ══ -->
+<div class="screen active" id="s1">
+  <div class="tulip-row" id="tr1"></div>
+  <p class="s1-name">Andrea Yamilet</p>
+  <p class="s1-sub">Yami &middot; Yumi &middot; la que me tiene pensando</p>
+  <p class="s1-msg">
+    En esta semana tan corta me has enseñado que hay personas<br>
+    que entran a tu vida sin pedir permiso y, sin que te des cuenta,<br>
+    ya se instalaron en tus pensamientos.<br><br>
+    Tu forma de pensar, tu madurez, lo centrada que eres…<br>
+    me tienen completamente sin palabras.<br><br>
+    ¿Estás lista para algo bonito?
+  </p>
+  <button class="btn-yes" onclick="goToS2()">💖 Sí, estoy lista</button>
+  <button class="btn-no" id="btn-no-1">No</button>
+</div>
+ 
+<!-- ══ PANTALLA 2 ══ -->
+<div class="screen" id="s2">
+  <div class="tulip-row" id="tr2" style="margin-bottom:28px"></div>
+  <p class="s2-title">¿Me perdonas?</p>
+  <p class="s2-sub">
+    Sé que apenas nos conocemos… pero hay cosas que<br>
+    simplemente no pueden esperar ser dichas.<br>
+    Elige con el corazón. 🌷
+  </p>
+  <button class="btn-yes" onclick="goToS3()">💖 Sí, te perdono</button>
+  <button class="btn-no" id="btn-no-2">No</button>
+</div>
+ 
+<!-- ══ PANTALLA 3 ══ -->
+<div class="screen" id="s3">
+  <div class="hearts-float" id="hearts"></div>
+  <div class="s3-inner">
+ 
+    <div class="tulip-frame" id="tr3"></div>
+ 
+    <h1 class="s3-headline">Para ti, Yami 🌸</h1>
+ 
+    <!-- FOTO: reemplaza el bloque de abajo con <img src="nombre.jpg"/> si tienes la foto -->
+    <div class="photo-frame">
+      <div class="photo-placeholder">
+        <span style="font-size:3rem"></span>
+        <img src="yami.jpg" alt="Yami"/>
+      </div>
+    </div>
+ 
+    <div class="s3-divider"></div>
+ 
+    <p class="s3-poem">
+      "Hay semanas que duran toda la vida<br>
+      y vidas enteras que nunca comienzan.<br>
+      Tú llegaste en siete días<br>
+      y ya no sé cómo era antes de ti."
+    </p>
+ 
+    <div class="s3-divider"></div>
+ 
+    <div class="s3-letter">
+      <p>
+        Yami… no sé si tienes idea de lo que causas
+        cada vez que escribes. Hay algo en la forma en que
+        piensas que me hace querer escucharte hablar horas
+        sin que el tiempo exista.
+      </p>
+      <p>
+        En una semana me has dado más conversaciones que valen la pena
+        que muchas personas en años.
+        Tu madurez me desconcierta de la mejor manera posible,
+        porque no es la madurez fría de quien sufrió mucho,
+        sino la calidez de quien eligió crecer con gracia.
+      </p>
+      <p>
+        Me gusta que seas tan centrada. Me gusta que cuando
+        hablas, cada palabra tiene peso real, no hay relleno.
+        Me gusta la versión de mí que aparece cuando estamos
+        hablando, como si de repente quisiera ser mejor
+        solo para estar a tu altura.
+      </p>
+      <p>
+        No sé qué nos depare esto. No sé si el mundo
+        va a darnos la oportunidad que a veces siento
+        que merecemos. Pero sí sé que si algún día se da…
+        lo voy a cuidar como cuida el invierno
+        la primera flor que se atreve a salir.
+      </p>
+      <p>
+        Así que gracias, Yamilet. Por existir así.
+        Por hablarme así. Por hacerme pensar
+        que hay cosas que todavía valen la pena esperar.
+      </p>
+      <p class="firma">— Con algo que aún no sé cómo llamar,<br>pero que se siente muy, muy real 🌷</p>
+    </div>
+ 
+    <div class="s3-divider"></div>
+ 
+    <!-- VIDEO: reemplaza el bloque de abajo con <video controls src="video.mp4"></video> -->
+    <div class="video-frame">
+      <video autoplay muted loop playsinline src="video.mp4"></video>
+    </div>
+ 
+    <div class="tulip-frame" id="tr4"></div>
+ 
+    <p style="color:#e8a0bf88;font-size:.82rem;letter-spacing:2px;text-align:center;margin-top:6px;padding-bottom:20px">
+      🌷 Andrea Yamilet · Para siempre en algún rincón de mis pensamientos 🌷
+    </p>
+  </div>
+</div>
+ 
+<script>
+// ── TULIPÁN SVG ──
+const T = `<svg viewBox="0 0 60 110" xmlns="http://www.w3.org/2000/svg">
+  <line x1="30" y1="110" x2="30" y2="55" stroke="#5a8a5a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M30 80 Q10 65 14 50 Q25 62 30 72" fill="#6dbf67" opacity=".8"/>
+  <path d="M30 75 Q50 60 46 46 Q35 58 30 68" fill="#4caf50" opacity=".7"/>
+  <path d="M30 55 Q10 48 8 30 Q14 20 22 28 Q26 40 30 52" fill="#f06292"/>
+  <path d="M30 55 Q50 48 52 30 Q46 20 38 28 Q34 40 30 52" fill="#e91e63"/>
+  <path d="M30 52 Q22 36 26 18 Q30 10 34 18 Q38 36 30 52" fill="#f48fb1"/>
+  <ellipse cx="27" cy="25" rx="4" ry="7" fill="#fce4ec" opacity=".4" transform="rotate(-10 27 25)"/>
+</svg>`;
+ 
+['tr1','tr2'].forEach(id => {
+  const c = document.getElementById(id);
+  for(let i=0;i<3;i++) { const d=document.createElement('div'); d.className='tulip'; d.innerHTML=T; c.appendChild(d); }
+});
+['tr3','tr4'].forEach(id => {
+  const c = document.getElementById(id);
+  for(let i=0;i<5;i++) { const d=document.createElement('div'); d.className='tulip'; d.innerHTML=T; d.firstChild.style.width='45px'; d.firstChild.style.height='75px'; c.appendChild(d); }
+});
+ 
+// ── PÉTALOS ──
+const PC = document.getElementById('petals');
+for(let i=0;i<24;i++){
+  const p=document.createElement('div'); p.className='petal';
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDuration=(7+Math.random()*10)+'s';
+  p.style.animationDelay=(-Math.random()*14)+'s';
+  p.style.width=(12+Math.random()*14)+'px';
+  p.style.height=(20+Math.random()*20)+'px';
+  PC.appendChild(p);
+}
+ 
+// ── NO HUYE (S1) ──
+const no1 = document.getElementById('btn-no-1');
+setNoPos(no1, window.innerWidth/2-60, window.innerHeight-100);
+function setNoPos(el,x,y){
+  x=Math.max(10,Math.min(window.innerWidth-150,x));
+  y=Math.max(10,Math.min(window.innerHeight-55,y));
+  el.style.left=x+'px'; el.style.top=y+'px';
+}
+function fleeBtn(el,mx,my,range){
+  const r=el.getBoundingClientRect();
+  const cx=r.left+r.width/2, cy=r.top+r.height/2;
+  if(Math.hypot(mx-cx,my-cy)<range){
+    const m=80, nx=m+Math.random()*(window.innerWidth-m*2-140);
+    const ny=m+Math.random()*(window.innerHeight-m*2-50);
+    setNoPos(el,nx,ny);
+  }
+}
+document.addEventListener('mousemove',e=>{
+  fleeBtn(no1,e.clientX,e.clientY,120);
+  fleeBtn(no2,e.clientX,e.clientY,130);
+});
+no1.addEventListener('touchstart',()=>{ setNoPos(no1,Math.random()*(window.innerWidth-150),Math.random()*(window.innerHeight-55)); },{passive:true});
+no1.addEventListener('click',()=>teaseBtnNo(no1));
+ 
+// ── NO HUYE (S2) ──
+const no2 = document.getElementById('btn-no-2');
+setNoPos(no2, window.innerWidth/2+90, window.innerHeight/2+80);
+no2.addEventListener('touchstart',()=>{ setNoPos(no2,Math.random()*(window.innerWidth-150),Math.random()*(window.innerHeight-55)); },{passive:true});
+no2.addEventListener('click',()=>teaseBtnNo(no2));
+ 
+function teaseBtnNo(el){
+  const old=el.textContent;
+  el.textContent='¡Dale al Sí! 🌷';
+  el.style.color='#e91e63cc';
+  setTimeout(()=>{ el.textContent=old; el.style.color=''; },1800);
+}
+ 
+// ── NAVEGACIÓN ──
+function goToS2(){
+  document.getElementById('s1').classList.remove('active');
+  document.getElementById('s2').classList.add('active');
+}
+function goToS3(){
+  document.getElementById('s2').classList.remove('active');
+  const s3=document.getElementById('s3');
+  s3.classList.add('active');
+  s3.style.overflowY='auto';
+  startMusic(); spawnHearts();
+}
+ 
+// ── MÚSICA ──
+function startMusic(){
+  const m=document.getElementById('music');
+  m.volume=.55;
+  m.play().catch(()=>{});
+}
+ 
+// ── CORAZONES ──
+function spawnHearts(){
+  const hc=document.getElementById('hearts');
+  const emojis=['💖','🌷','💗','🌸','💕','🌺','✨'];
+  setInterval(()=>{
+    const h=document.createElement('div'); h.className='heart-p';
+    h.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.left=Math.random()*100+'vw';
+    h.style.bottom='0';
+    h.style.fontSize=(.9+Math.random()*1.2)+'rem';
+    h.style.animationDuration=(4+Math.random()*7)+'s';
+    hc.appendChild(h);
+    setTimeout(()=>h.remove(),12000);
+  },700);
+}
+</script>
+</body>
+</html>
+ 
